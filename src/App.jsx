@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import Dashboard from './components/Dashboard';
+import MissingAmdAppointments from './components/MissingAmdAppointments';
 
 function App() {
   const [token, setToken] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState('');
+  const [activeTab, setActiveTab] = useState('dashboard');
 
   useEffect(() => {
     const initializeToken = async () => {
@@ -62,7 +64,24 @@ function App() {
 
   return (
     <div className="app-container">
-      <Dashboard token={token} />
+      <nav className="top-nav">
+        <button 
+          className={`nav-tab ${activeTab === 'dashboard' ? 'active' : ''}`}
+          onClick={() => setActiveTab('dashboard')}
+        >
+          Appointments Dashboard
+        </button>
+        <button 
+          className={`nav-tab ${activeTab === 'missing-amd' ? 'active' : ''}`}
+          onClick={() => setActiveTab('missing-amd')}
+        >
+          Missing AMD Appointments
+        </button>
+      </nav>
+      <div className="tab-content">
+        {activeTab === 'dashboard' && <Dashboard token={token} />}
+        {activeTab === 'missing-amd' && <MissingAmdAppointments token={token} />}
+      </div>
     </div>
   );
 }
